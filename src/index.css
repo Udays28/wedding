@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-script: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+
+  --color-primary: #5C4033; /* Deep Bronze/Brown for text */
+  --color-beige: #F5F2EA;   /* Luxury Beige */
+  --color-gold: #C5A059;    /* Gold */
+  --color-cream: #FAF7F0;   /* Light Cream */
+  --color-gold-light: #E8D399;
+}
+
+body {
+  background-color: var(--color-beige);
+  color: var(--color-primary);
+  font-family: var(--font-serif);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom Utilities */
+.text-shadow-gold {
+  text-shadow: 0 2px 4px rgba(197, 160, 89, 0.3);
+}
+
+.glass-panel {
+  background: rgba(250, 247, 240, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(197, 160, 89, 0.2);
+}
+
+.bg-royal-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='52' height='26' viewBox='0 0 52 26' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C5A059' fill-opacity='0.15'%3E%3Cpath d='M10 10c0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6h2c0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4v2c-3.314 0-6-2.686-6-6 0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6zm25.464-1.95l8.486 8.486-1.414 1.414-8.486-8.486 1.414-1.414z' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Door Animation */
+.door-container {
+  perspective: 1000px;
+}
+
+.door-left {
+  transform-origin: left;
+  transition: transform 2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.door-right {
+  transform-origin: right;
+  transition: transform 2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.door-open .door-left {
+  transform: rotateY(-105deg);
+}
+
+.door-open .door-right {
+  transform: rotateY(105deg);
+}
+
+/* Floating Gold Dust */
+@keyframes float-sparkle {
+  0% {
+    transform: translateY(-10vh) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+    transform: translateY(10vh) scale(1) rotate(45deg);
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) scale(0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.sparkle {
+  position: absolute;
+  background: radial-gradient(circle, #FFD700 0%, #C5A059 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 10px #FFD700;
+  animation: float-sparkle linear infinite;
+  z-index: 50;
+}
+
